@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realize Research — Research, Engineering &amp; Education</title>
+
+  <style>
+    /* =====================================================================
+       NORDIC CONSULTING DESIGN SYSTEM (Ramboll-Inspired Custom Properties)
+       Zero external build dependencies; self-contained single-file CSS.
+       ===================================================================== */
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-surface: #f4f6f8;
+      --bg-subtle: #eef2f5;
+      --bg-dark: #0c1922;
+      --bg-dark-elevated: #142633;
+
+      --ink-primary: #0c1922;
+      --ink-secondary: #3b4d5a;
+      --ink-muted: #627482;
+      --ink-inverse: #ffffff;
+      --ink-inverse-muted: rgba(255, 255, 255, 0.76);
+
+      --accent: #005b7f;
+      --accent-hover: #004460;
+      --accent-soft: #e4f1f6;
+      --border-hairline: #dce3e8;
+      --border-dark: rgba(255, 255, 255, 0.16);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius-none: 0px;
+      --radius-sm: 2px;
+      --radius-pill: 999px;
+
+      --container-max: 1320px;
+      --header-h: 72px;
+      --ease-nordic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       HEADER / TOP NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--ink-primary);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding-block: 0.35rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      color: var(--ink-primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .migration-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .migration-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .migration-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 1.1rem;
+    }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      inset-inline: 0;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 1.75rem;
+      z-index: 59;
+      box-shadow: 0 14px 30px rgba(12, 25, 34, 0.08);
+    }
+
+    .nav-mobile.is-open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-mobile a {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       #PROJECTS — SIDEWAYS-SCROLLABLE HERO SHOWCASE (Ramboll-Inspired)
+       ===================================================================== */
+    .hero-carousel-section {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
+    .hero-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      min-height: clamp(520px, 74vh, 720px);
+      scroll-snap-align: start;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .slide-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      mix-blend-mode: luminosity;
+      display: block;
+    }
+
+    .slide-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .slide-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 25, 34, 0.92) 0%, rgba(12, 25, 34, 0.68) 55%, rgba(12, 25, 34, 0.38) 100%),
+        linear-gradient(180deg, rgba(12, 25, 34, 0.25) 0%, rgba(12, 25, 34, 0.92) 100%);
+    }
+
+    /* Distinct subtle Nordic tint per slide */
+    .slide-theme-0 .slide-bg { background: radial-gradient(circle at 80% 25%, #0c4a6e 0%, #0c1922 70%); }
+    .slide-theme-1 .slide-bg { background: radial-gradient(circle at 80% 25%, #115e59 0%, #0c1922 70%); }
+    .slide-theme-2 .slide-bg { background: radial-gradient(circle at 80% 25%, #1e3a5f 0%, #0c1922 70%); }
+    .slide-theme-3 .slide-bg { background: radial-gradient(circle at 80% 25%, #334155 0%, #0c1922 70%); }
+    .slide-theme-4 .slide-bg { background: radial-gradient(circle at 80% 25%, #0f4c5c 0%, #0c1922 70%); }
+    .slide-theme-5 .slide-bg { background: radial-gradient(circle at 80% 25%, #1f4e5f 0%, #0c1922 70%); }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: clamp(3rem, 7vh, 5.5rem) clamp(5.5rem, 11vh, 7.5rem);
+    }
+
+    .slide-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      padding: 0.32rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bfe6f5;
+    }
+
+    .slide-index {
+      font-size: 0.85rem;
+      color: var(--ink-inverse-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .slide-title {
+      margin: 0 0 1rem;
+      font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+
+    .slide-desc {
+      margin: 0 0 1.85rem;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--ink-inverse-muted);
+      max-width: 58ch;
+    }
+
+    .slide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.4rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-light {
+      background: var(--ink-inverse);
+      color: var(--ink-primary);
+    }
+
+    .btn-light:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-inverse);
+      border-color: var(--border-dark);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-inverse);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+
+    /* Carousel Controls Bar */
+    .carousel-controls {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 5;
+      background: linear-gradient(180deg, transparent 0%, rgba(12, 25, 34, 0.85) 100%);
+      padding-block: 1.15rem 1.5rem;
+    }
+
+    .controls-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dot {
+      width: 28px;
+      height: 4px;
+      padding: 0;
+      border: 0;
+      background: rgba(255, 255, 255, 0.28);
+      transition: background-color 0.25s ease, width 0.25s ease;
+    }
+
+    .carousel-dot[aria-selected="true"] {
+      width: 46px;
+      background: var(--ink-inverse);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .arrow-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-dark);
+      background: rgba(12, 25, 34, 0.72);
+      color: var(--ink-inverse);
+      font-size: 1.1rem;
+      display: inline-grid;
+      place-items: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .arrow-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       SECTION RHYTHM & HEADINGS
+       ===================================================================== */
+    .section {
+      padding-block: clamp(4rem, 7.5vw, 6.5rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .section-surface {
+      background: var(--bg-surface);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.75rem;
+      max-width: 68ch;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-dark .eyebrow {
+      color: #7cc7e4;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+    }
+
+    .section-dark .section-lead {
+      color: var(--ink-inverse-muted);
+    }
+
+    /* =====================================================================
+       #CAPABILITIES — 3-COLUMN NORDIC EDITORIAL PILLARS
+       ===================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 900px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pillar-card {
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .pillar-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .pillar-title {
+      margin: 0.45rem 0 0.7rem;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-summary {
+      margin: 0 0 1.25rem;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .pillar-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .pillar-list li::before {
+      content: "—";
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pillar-list li span {
+      flex: 1;
+    }
+
+    .pillar-expand-btn {
+      align-self: flex-start;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pillar-expand-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pillar-details {
+      display: none;
+      padding: 1rem;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .pillar-details.is-open {
+      display: block;
+    }
+
+    /* =====================================================================
+       #SPECIALTIES — INTERACTIVE FILTER TABS & GRID
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-tab {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-inverse);
+    }
+
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border-hairline);
+      border: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .specialties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .specialties-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .specialty-card {
+      background: var(--bg-canvas);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .specialty-card[hidden] {
+      display: none;
+    }
+
+    .specialty-domain {
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .specialty-name {
+      margin: 0.2rem 0 0.4rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .specialty-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =====================================================================
+       #IMPACT — CLIENTS & PRINCIPLES STRIP
+       ===================================================================== */
+    .impact-metrics {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .impact-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .metric-cell {
+      background: var(--bg-dark-elevated);
+      padding: 1.75rem;
+    }
+
+    .metric-value {
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #bfe6f5;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      font-size: 0.92rem;
+      color: var(--ink-inverse-muted);
+    }
+
+    .clients-scroll {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+    }
+
+    .client-card {
+      flex: 0 0 min(300px, 82vw);
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .client-type {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7cc7e4;
+      font-weight: 600;
+    }
+
+    .client-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink-inverse);
+    }
+
+    .client-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-inverse-muted);
+    }
+
+    /* =====================================================================
+       #CONTACT & GITHUB PAGES MIGRATION CHECKLIST
+       ===================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .contact-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .contact-box,
+    .checklist-panel {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-block: 1.25rem 1.75rem;
+    }
+
+    .email-address {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+      flex: 1 1 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: var(--ink-primary);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .status-note {
+      margin-top: 0.9rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink-primary);
+    }
+
+    .checklist-items {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .checklist-items li {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .checklist-items li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .check-badge {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 0.1rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      background: var(--bg-surface);
+      padding: 0.12rem 0.35rem;
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: var(--bg-surface);
+      padding-block: 2.25rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       CASE BRIEF DRAWER / MODAL
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(12, 25, 34, 0.65);
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(560px, 100%);
+      background: var(--bg-canvas);
+      height: 100%;
+      overflow-y: auto;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 1.1rem;
+    }
+
+    .drawer-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      padding: 1rem;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .drawer-meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .drawer-meta-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MINIMALIST NORDIC HEADER
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <!-- MIGRATION_PLACEHOLDER: Replace wordmark badge with ./assets/logo.svg or ./assets/logo.png -->
+      <a
+        href="#projects"
+        class="brand"
+        data-migration-slot="brand-home"
+        data-legacy-url="http://www.realize-research.com"
+      >
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span>Realize Research</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link" data-nav-link>Projects</a>
+        <a href="#capabilities" class="nav-link" data-nav-link>Capabilities</a>
+        <a href="#specialties" class="nav-link" data-nav-link>Specialties</a>
+        <a href="#impact" class="nav-link" data-nav-link>Impact</a>
+        <a href="#contact" class="nav-link" data-nav-link>Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="migration-pill"
+          id="open-migration-drawer"
+          aria-controls="case-drawer"
+        >
+          <span class="migration-dot" aria-hidden="true"></span>
+          <span>github.io Migration</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#projects">Projects</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#specialties">Specialties</a>
+    <a href="#impact">Impact</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- ===================================================================
+         #PROJECTS — SIDEWAYS-SCROLLABLE HERO CAROUSEL (Ramboll-Inspired)
+         =================================================================== -->
+    <section
+      id="projects"
+      class="hero-carousel-section"
+      aria-roledescription="carousel"
+      aria-label="Featured Realize Research projects"
+    >
+      <div
+        class="carousel-track"
+        id="project-carousel"
+        tabindex="0"
+        aria-label="Horizontal project showcase. Use left/right arrow keys, drag, or buttons to navigate."
+      >
+        <!-- Slide 1: Water -->
+        <article class="hero-slide slide-theme-0" data-slide-index="0">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Water project photo -> ./assets/project-water.jpg -->
+            <img
+              src="assets/project-water.jpg"
+              data-migration-slot="hero-water-img"
+              data-legacy-src="http://www.realize-research.com/water.jpg"
+              alt="Rural piped water infrastructure and household tap stand assessment"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Water</span>
+              <span class="slide-index">01 / 06</span>
+            </div>
+            <h1 class="slide-title">Community Water Systems &amp; Reliability Audits</h1>
+            <p class="slide-desc">
+              Field evaluations, tariff-readiness surveys, and maintenance diagnostics supporting durable rural and peri-urban water access.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="water">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-water-link"
+                data-legacy-url="http://www.realize-research.com/projects/water"
+              >
+                Discuss water inquiry
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2: Sanitation -->
+        <article class="hero-slide slide-theme-1" data-slide-index="1">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Sanitation photo -> ./assets/project-sanitation.jpg -->
+            <img
+              src="assets/project-sanitation.jpg"
+              data-migration-slot="hero-sanitation-img"
+              data-legacy-src="http://www.realize-research.com/sanitation.jpg"
+              alt="Household sanitation facility monitoring and behavior study"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Sanitation</span>
+              <span class="slide-index">02 / 06</span>
+            </div>
+            <h2 class="slide-title">Sanitation Adoption &amp; Monitoring Frameworks</h2>
+            <p class="slide-desc">
+              Mixed-methods monitoring and evaluation linking latrine construction quality, fecal-sludge management, and household use.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="sanitation">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-sanitation-link"
+                data-legacy-url="http://www.realize-research.com/projects/sanitation"
+              >
+                Request M&amp;E scope
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3: Renewable Power -->
+        <article class="hero-slide slide-theme-2" data-slide-index="2">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Power photo -> ./assets/project-power.jpg -->
+            <img
+              src="assets/project-power.jpg"
+              data-migration-slot="hero-power-img"
+              data-legacy-src="http://www.realize-research.com/power.jpg"
+              alt="Distributed solar microgrid and clean energy planning"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Renewable Power</span>
+              <span class="slide-index">03 / 06</span>
+            </div>
+            <h2 class="slide-title">Decentralized Power &amp; Load-Demand Studies</h2>
+            <p class="slide-desc">
+              Demand-side modeling, productive-use verification, and outage diagnostics for off-grid and hybrid energy deployments.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="power">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-power-link"
+                data-legacy-url="http://www.realize-research.com/projects/power"
+              >
+                Explore power studies
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 4: Housing -->
+        <article class="hero-slide slide-theme-3" data-slide-index="3">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Housing photo -> ./assets/project-housing.jpg -->
+            <img
+              src="assets/project-housing.jpg"
+              data-migration-slot="hero-housing-img"
+              data-legacy-src="http://www.realize-research.com/housing.jpg"
+              alt="Resilient housing construction layout and CAD visualization"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Housing</span>
+              <span class="slide-index">04 / 06</span>
+            </div>
+            <h2 class="slide-title">Resilient Housing Construction &amp; CAD Briefs</h2>
+            <p class="slide-desc">
+              Architectural CAD visualizations, bill-of-quantities reviews, and contractor oversight for climate-adaptive shelter programs.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="housing">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-housing-link"
+                data-legacy-url="http://www.realize-research.com/projects/housing"
+              >
+                Review engineering scope
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 5: Menstrual Health -->
+        <article class="hero-slide slide-theme-4" data-slide-index="4">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Menstrual Health photo -> ./assets/project-mhm.jpg -->
+            <img
+              src="assets/project-mhm.jpg"
+              data-migration-slot="hero-mhm-img"
+              data-legacy-src="http://www.realize-research.com/menstrual-health.jpg"
+              alt="School and community menstrual health facility research"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Menstrual Health</span>
+              <span class="slide-index">05 / 06</span>
+            </div>
+            <h2 class="slide-title">Menstrual Health Access &amp; Dignity Research</h2>
+            <p class="slide-desc">
+              Privacy-sensitive survey instruments, school WASH assessments, and supply-chain feedback loops for equitable programming.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="menstrual">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-mhm-link"
+                data-legacy-url="http://www.realize-research.com/projects/menstrual-health"
+              >
+                Request instrument guide
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 6: Nutrition -->
+        <article class="hero-slide slide-theme-5" data-slide-index="5">
+          <div class="slide-bg">
+            <!-- MIGRATION_PLACEHOLDER: Replace with Google Sites Nutrition photo -> ./assets/project-nutrition.jpg -->
+            <img
+              src="assets/project-nutrition.jpg"
+              data-migration-slot="hero-nutrition-img"
+              data-legacy-src="http://www.realize-research.com/nutrition.jpg"
+              alt="Household nutrition tracking and dietary decision-making research"
+              onerror="this.style.display='none';"
+            />
+            <div class="slide-pattern" aria-hidden="true"></div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="container slide-content">
+            <div class="slide-meta">
+              <span class="slide-tag">Nutrition</span>
+              <span class="slide-index">06 / 06</span>
+            </div>
+            <h2 class="slide-title">Household Nutrition &amp; Decision-Making Studies</h2>
+            <p class="slide-desc">
+              Behavioral inquiry examining seasonal food budgets, caregiver choices, and training curricula that sustain healthy outcomes.
+            </p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-light" data-open-brief="nutrition">Read case brief →</button>
+              <a
+                href="#contact"
+                class="btn btn-ghost-light"
+                data-migration-slot="hero-nutrition-link"
+                data-legacy-url="http://www.realize-research.com/projects/nutrition"
+              >
+                Schedule consultation
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Carousel Controls Overlay -->
+      <div class="carousel-controls">
+        <div class="container controls-inner">
+          <div class="carousel-dots" role="tablist" aria-label="Select featured project slide">
+            <button type="button" class="carousel-dot" role="tab" aria-selected="true" aria-label="Slide 1: Water" data-slide-to="0"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 2: Sanitation" data-slide-to="1"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 3: Renewable Power" data-slide-to="2"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 4: Housing" data-slide-to="3"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 5: Menstrual Health" data-slide-to="4"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 6: Nutrition" data-slide-to="5"></button>
+          </div>
+
+          <div class="carousel-arrows">
+            <button type="button" class="arrow-btn" id="carousel-prev" aria-label="Previous project">←</button>
+            <button type="button" class="arrow-btn" id="carousel-next" aria-label="Next project">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         #CAPABILITIES — 3-COLUMN EDITORIAL PILLARS
+         =================================================================== -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="section-title">Research, Engineering &amp; Education under one practice</h2>
+          <p class="section-lead">
+            Designed for organizations that need empirical rigor, practical technical execution, and clear transfer of knowledge.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1: Research -->
+          <article class="pillar-card">
+            <div>
+              <span class="pillar-num">PILLAR 01</span>
+              <h3 class="pillar-title">Research</h3>
+              <p class="pillar-summary">
+                Evidence generation from study architecture through executive synthesis and stakeholder reporting.
+              </p>
+              <ul class="pillar-list">
+                <li><span>Study design &amp; sampling</span></li>
+                <li><span>Survey instrument development</span></li>
+                <li><span>Monitoring &amp; evaluation (M&amp;E)</span></li>
+                <li><span>Behavioral &amp; decision analysis</span></li>
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="pillar-expand-btn"
+                aria-expanded="false"
+                data-pillar-toggle="pillar-research-detail"
+              >
+                + Expand deliverables
+              </button>
+              <div class="pillar-details" id="pillar-research-detail">
+                Protocols, IRB-aligned questionnaires, enumerator training guides, baseline/endline M&amp;E dashboards, and decision memos.
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Engineering -->
+          <article class="pillar-card">
+            <div>
+              <span class="pillar-num">PILLAR 02</span>
+              <h3 class="pillar-title">Engineering</h3>
+              <p class="pillar-summary">
+                Field-grounded technical translation connecting infrastructure specs to local operating realities.
+              </p>
+              <ul class="pillar-list">
+                <li><span>CAD visualizations &amp; layouts</span></li>
+                <li><span>Construction management</span></li>
+                <li><span>Maintenance &amp; lifecycle planning</span></li>
+                <li><span>Global engineering advisory</span></li>
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="pillar-expand-btn"
+                aria-expanded="false"
+                data-pillar-toggle="pillar-engineering-detail"
+              >
+                + Expand deliverables
+              </button>
+              <div class="pillar-details" id="pillar-engineering-detail">
+                Concept schematics, site-readiness checklists, contractor coordination support, and preventative maintenance schedules.
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Education -->
+          <article class="pillar-card">
+            <div>
+              <span class="pillar-num">PILLAR 03</span>
+              <h3 class="pillar-title">Education</h3>
+              <p class="pillar-summary">
+                Structured instruction, technical writing, and capability building for teams and classrooms.
+              </p>
+              <ul class="pillar-list">
+                <li><span>K–12 &amp; university teaching</span></li>
+                <li><span>Curriculum development</span></li>
+                <li><span>Technical writing &amp; briefs</span></li>
+                <li><span>Executive &amp; field training</span></li>
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="pillar-expand-btn"
+                aria-expanded="false"
+                data-pillar-toggle="pillar-education-detail"
+              >
+                + Expand deliverables
+              </button>
+              <div class="pillar-details" id="pillar-education-detail">
+                Syllabi, lab modules, facilitator playbooks, slide briefings, and live workshops tailored to technical and non-technical audiences.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         #SPECIALTIES — INTERACTIVE FILTER TABS & GRID
+         =================================================================== -->
+    <section id="specialties" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Specialties</span>
+          <h2 class="section-title">Focused domain &amp; communication specialties</h2>
+          <p class="section-lead">
+            Filter across technical sectors, behavioral inquiry, and communication disciplines.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter specialties by discipline">
+          <button type="button" class="filter-tab" aria-pressed="true" data-filter="all">All (11)</button>
+          <button type="button" class="filter-tab" aria-pressed="false" data-filter="infrastructure">Infrastructure</button>
+          <button type="button" class="filter-tab" aria-pressed="false" data-filter="health">Health &amp; Behavior</button>
+          <button type="button" class="filter-tab" aria-pressed="false" data-filter="communication">Communication &amp; Training</button>
+        </div>
+
+        <div class="specialties-grid" id="specialties-grid">
+          <article class="specialty-card" data-domain="infrastructure">
+            <div>
+              <span class="specialty-domain">Infrastructure</span>
+              <h3 class="specialty-name">Water</h3>
+              <p class="specialty-copy">Source reliability, piped systems, service-level audits, and community governance.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="infrastructure">
+            <div>
+              <span class="specialty-domain">Infrastructure</span>
+              <h3 class="specialty-name">Sanitation</h3>
+              <p class="specialty-copy">Household containment, institutional WASH, and M&amp;E verification protocols.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="infrastructure">
+            <div>
+              <span class="specialty-domain">Infrastructure</span>
+              <h3 class="specialty-name">Power</h3>
+              <p class="specialty-copy">Microgrids, solar readiness, load profiling, and energy-access diagnostics.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="infrastructure">
+            <div>
+              <span class="specialty-domain">Infrastructure</span>
+              <h3 class="specialty-name">Housing Construction</h3>
+              <p class="specialty-copy">CAD visuals, build-quality inspections, material specs, and contractor oversight.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="infrastructure">
+            <div>
+              <span class="specialty-domain">Infrastructure</span>
+              <h3 class="specialty-name">Global Engineering</h3>
+              <p class="specialty-copy">Cross-border technical standards, localization, and field-tested delivery models.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="health">
+            <div>
+              <span class="specialty-domain">Health &amp; Behavior</span>
+              <h3 class="specialty-name">Behavior &amp; Decision-making</h3>
+              <p class="specialty-copy">Choice architecture, adoption barriers, and survey-backed behavioral modeling.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="health">
+            <div>
+              <span class="specialty-domain">Health &amp; Behavior</span>
+              <h3 class="specialty-name">Nutrition</h3>
+              <p class="specialty-copy">Dietary quality assessments, food-security metrics, and program evaluation.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="health">
+            <div>
+              <span class="specialty-domain">Health &amp; Behavior</span>
+              <h3 class="specialty-name">Menstrual Health</h3>
+              <p class="specialty-copy">Dignified facility design, access research, and stigma-aware measurement tools.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="communication">
+            <div>
+              <span class="specialty-domain">Communication &amp; Training</span>
+              <h3 class="specialty-name">Presenting</h3>
+              <p class="specialty-copy">Executive briefings, board narratives, and technical storyboards.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="communication">
+            <div>
+              <span class="specialty-domain">Communication &amp; Training</span>
+              <h3 class="specialty-name">Writing</h3>
+              <p class="specialty-copy">Research reports, policy briefs, proposals, and clear documentation.</p>
+            </div>
+          </article>
+
+          <article class="specialty-card" data-domain="communication">
+            <div>
+              <span class="specialty-domain">Communication &amp; Training</span>
+              <h3 class="specialty-name">Training</h3>
+              <p class="specialty-copy">Curriculum design, K–12 &amp; university instruction, and team workshops.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         #IMPACT — CLIENTS & PRINCIPLES STRIP
+         =================================================================== -->
+    <section id="impact" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Impact &amp; Partners</span>
+          <h2 class="section-title">Trusted across institutional and market contexts</h2>
+          <p class="section-lead">
+            Collaborating with implementing NGOs, donors, private enterprises, public agencies, and academic teams.
+          </p>
+        </div>
+
+        <div class="impact-metrics">
+          <div class="metric-cell">
+            <div class="metric-value">Decision-First</div>
+            <div class="metric-label">Every study maps directly to operational choices, budgets, or designs.</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">Auditable M&amp;E</div>
+            <div class="metric-label">Transparent instruments, clear sampling logic, and reproducible outputs.</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">Static &amp; Fast</div>
+            <div class="metric-label">Built for GitHub Pages with zero runtime bloat and full asset ownership.</div>
+          </div>
+        </div>
+
+        <div class="clients-scroll" role="region" aria-label="Client and partner categories">
+          <article class="client-card">
+            <span class="client-type">Implementing NGO</span>
+            <h3 class="client-name">Thrive Networks / East Meets West</h3>
+            <p class="client-note">WASH, health, and community-centered evaluation alignment.</p>
+          </article>
+
+          <article class="client-card">
+            <span class="client-type">Development &amp; Donors</span>
+            <h3 class="client-name">USAID-Aligned Programs</h3>
+            <p class="client-note">Structured monitoring frameworks, reporting clarity, and evidence briefs.</p>
+          </article>
+
+          <article class="client-card">
+            <span class="client-type">Commercial</span>
+            <h3 class="client-name">Private Sector</h3>
+            <p class="client-note">Market diagnostics, product-fit inquiry, and technical diligence.</p>
+          </article>
+
+          <article class="client-card">
+            <span class="client-type">Public Sector</span>
+            <h3 class="client-name">Governments &amp; Municipalities</h3>
+            <p class="client-note">Service-delivery assessments and infrastructure readiness reviews.</p>
+          </article>
+
+          <article class="client-card">
+            <span class="client-type">Academic</span>
+            <h3 class="client-name">Universities &amp; Educators</h3>
+            <p class="client-note">Curriculum modules, guest lectures, and applied research partnerships.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         #CONTACT & GITHUB PAGES MIGRATION CHECKLIST
+         =================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contact &amp; Deployment</span>
+          <h2 class="section-title">Start a project or finish your github.io migration</h2>
+          <p class="section-lead">
+            Reach out directly for research, engineering, or curriculum engagements, and use the checklist to swap legacy Google Sites assets.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-box">
+            <h3 style="margin:0 0 0.35rem;font-size:1.3rem;font-weight:500;">Direct Inquiry</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
+              <!-- MIGRATION_PLACEHOLDER: Replace contact email below before publishing -->
+              Copy the address or draft a brief below.
+            </p>
+
+            <div class="email-row">
+              <span
+                class="email-address"
+                id="contact-email-text"
+                data-migration-slot="contact-email"
+                data-legacy-value="realize-research.com contact"
+              >
+                contact@realize-research.com
+              </span>
+              <button type="button" class="btn btn-outline" id="copy-email-btn">Copy email</button>
+            </div>
+
+            <form class="form-grid" id="inquiry-form" novalidate>
+              <div class="form-row">
+                <div>
+                  <label for="sender-name">Name</label>
+                  <input id="sender-name" name="name" type="text" required placeholder="Your name" />
+                </div>
+                <div>
+                  <label for="sender-email">Email</label>
+                  <input id="sender-email" name="email" type="email" required placeholder="you@organization.org" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-track">Primary Track</label>
+                <select id="sender-track" name="track">
+                  <option value="Research & M&E">Research &amp; M&amp;E</option>
+                  <option value="Engineering & CAD">Engineering &amp; CAD</option>
+                  <option value="Education & Curriculum">Education &amp; Curriculum</option>
+                  <option value="Multi-disciplinary">Multi-disciplinary</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-brief">Project Summary</label>
+                <textarea
+                  id="sender-brief"
+                  name="brief"
+                  rows="4"
+                  required
+                  placeholder="Share sector, geography, timeline, and decision goals..."
+                ></textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+                <button type="submit" class="btn btn-primary">Prepare Inquiry Note</button>
+                <span style="font-size:0.82rem;color:var(--ink-muted);">Static GitHub Pages compatible</span>
+              </div>
+
+              <div class="status-note" id="inquiry-status" role="status" hidden></div>
+            </form>
+          </div>
+
+          <aside class="checklist-panel" aria-label="GitHub Pages asset migration checklist">
+            <span class="eyebrow">Migration Checklist</span>
+            <h3 style="margin:0.35rem 0 0;font-size:1.3rem;font-weight:500;">Google Sites → github.io</h3>
+            <ul class="checklist-items">
+              <li>
+                <span class="check-badge">1</span>
+                <div>
+                  Save this file as <code>index.html</code> in your <code>&lt;username&gt;.github.io</code> repository (or project repo with Pages enabled).
+                </div>
+              </li>
+              <li>
+                <span class="check-badge">2</span>
+                <div>
+                  Export your Google Sites photos into <code>assets/</code> and update every <code>data-migration-slot</code> image path.
+                </div>
+              </li>
+              <li>
+                <span class="check-badge">3</span>
+                <div>
+                  Update <code>data-legacy-url</code> anchors to your new <code>github.io</code> report/deck URLs, and optionally add a <code>CNAME</code> file for custom domain routing.
+                </div>
+              </li>
+              <li>
+                <span class="check-badge">4</span>
+                <div>
+                  Connect <code>#inquiry-form</code> to Formspree, Web3Forms, or a <code>mailto:</code> action if you want automated inbox delivery.
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Realize Research</strong> · Static GitHub Pages Edition
+      </div>
+      <div class="footer-links">
+        <!-- MIGRATION_PLACEHOLDER: Update links to github.io destinations -->
+        <a
+          href="http://www.realize-research.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-migration-slot="footer-legacy-site"
+          data-legacy-url="http://www.realize-research.com"
+        >
+          Legacy Google Sites
+        </a>
+        <a
+          href="#projects"
+          data-migration-slot="footer-projects"
+          data-legacy-url="http://www.realize-research.com/projects"
+        >
+          Projects
+        </a>
+        <a
+          href="#contact"
+          data-migration-slot="footer-contact"
+          data-legacy-url="http://www.realize-research.com/contact"
+        >
+          Contact
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CASE BRIEF / MIGRATION DRAWER
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <div>
+          <span class="eyebrow" id="drawer-eyebrow">Case Brief</span>
+          <h3 id="drawer-title" style="margin:0.25rem 0 0;font-size:1.45rem;font-weight:500;">Project Overview</h3>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close drawer">✕</button>
+      </div>
+
+      <div class="drawer-meta-grid" id="drawer-meta"></div>
+
+      <p id="drawer-summary" style="margin:0;color:var(--ink-secondary);"></p>
+
+      <div id="drawer-extra" style="font-size:0.9rem;color:var(--ink-primary);"></div>
+
+      <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+        <a href="#contact" class="btn btn-primary" id="drawer-contact-cta">Inquire about this work</a>
+        <button type="button" class="btn btn-outline" id="drawer-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CASE_BRIEFS = {
+        water: {
+          eyebrow: "Case Brief · Water",
+          title: "Community Water Systems & Reliability Audits",
+          sector: "Water Infrastructure",
+          deliverable: "Field Audit + Tariff Memo",
+          summary:
+            "Evaluates source yield, distribution losses, committee governance, and household willingness-to-pay so water systems stay operational beyond initial commissioning.",
+          extra:
+            "Migration note: Swap hero-water-img with ./assets/project-water.jpg and link your archived report PDF from your github.io repository."
+        },
+        sanitation: {
+          eyebrow: "Case Brief · Sanitation",
+          title: "Sanitation Adoption & Monitoring Frameworks",
+          sector: "Sanitation & M&E",
+          deliverable: "Indicator Matrix + Survey",
+          summary:
+            "Aligns construction quality checks with behavioral follow-through, avoiding vanity metrics by separating build completion from sustained daily use.",
+          extra:
+            "Migration note: Swap hero-sanitation-img with ./assets/project-sanitation.jpg."
+        },
+        power: {
+          eyebrow: "Case Brief · Renewable Power",
+          title: "Decentralized Power & Load-Demand Studies",
+          sector: "Renewable Power",
+          deliverable: "Demand Curve + Risk Brief",
+          summary:
+            "Pairs household and small-enterprise load diaries with uptime diagnostics to right-size solar/storage systems and reduce early revenue shortfalls.",
+          extra:
+            "Migration note: Swap hero-power-img with ./assets/project-power.jpg."
+        },
+        housing: {
+          eyebrow: "Case Brief · Housing",
+          title: "Resilient Housing Construction & CAD Briefs",
+          sector: "Housing Construction",
+          deliverable: "CAD Visuals + Oversight",
+          summary:
+            "Translates structural resilience targets into clear CAD visuals, material schedules, and milestone inspections for builders and program leads.",
+          extra:
+            "Migration note: Swap hero-housing-img with ./assets/project-housing.jpg."
+        },
+        menstrual: {
+          eyebrow: "Case Brief · Menstrual Health",
+          title: "Menstrual Health Access & Dignity Research",
+          sector: "Menstrual Health",
+          deliverable: "Instrument + Facility Audit",
+          summary:
+            "Designs discreet, ethical data-collection tools and school/community facility checklists focused on privacy, water availability, and supply continuity.",
+          extra:
+            "Migration note: Swap hero-mhm-img with ./assets/project-mhm.jpg."
+        },
+        nutrition: {
+          eyebrow: "Case Brief · Nutrition",
+          title: "Household Nutrition & Decision-Making Studies",
+          sector: "Nutrition & Behavior",
+          deliverable: "Behavioral Brief + Guide",
+          summary:
+            "Examines seasonal price shifts, household bargaining, and training formats that help families sustain nutrient-dense practices.",
+          extra:
+            "Migration note: Swap hero-nutrition-img with ./assets/project-nutrition.jpg."
+        },
+        migration: {
+          eyebrow: "GitHub Pages Guide",
+          title: "Migrating Realize Research to github.io",
+          sector: "Static Hosting",
+          deliverable: "Single-File index.html",
+          summary:
+            "Every image slot carries a data-migration-slot attribute and comment marker so you can export Google Sites media into assets/ and update links manually.",
+          extra:
+            "Tip: Use your editor's Find in File for MIGRATION_PLACEHOLDER to verify every image and external URL before pushing to main."
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 1. SIDEWAYS-SCROLLABLE HERO CAROUSEL (Buttons, Dots, Strip, Drag, Keys)
+      // -------------------------------------------------------------------
+      const track = document.getElementById("project-carousel");
+      const slides = Array.from(track.querySelectorAll(".hero-slide"));
+      const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      let activeIndex = 0;
+
+      function updateIndicators(index) {
+        activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+        dots.forEach((dot, i) => dot.setAttribute("aria-selected", String(i === activeIndex)));
+      }
+
+      function goToSlide(index) {
+        const targetIndex = (index + slides.length) % slides.length;
+        updateIndicators(targetIndex);
+        track.scrollTo({
+          left: targetIndex * track.clientWidth,
+          behavior: "smooth"
+        });
+      }
+
+      prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
+      nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
+
+      document.querySelectorAll("[data-slide-to]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-slide-to"));
+          if (!Number.isNaN(idx)) goToSlide(idx);
+        });
+      });
+
+      // Sync indicators on native horizontal scroll
+      let scrollTimer = null;
+      track.addEventListener("scroll", () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          if (!track.clientWidth) return;
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          updateIndicators(idx);
+        }, 60);
+      }, { passive: true });
+
+      // Pointer drag-to-scroll for desktop mouse users
+      let isPointerDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let draggedDistance = 0;
+
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        isPointerDown = true;
+        draggedDistance = 0;
+        startX = e.clientX;
+        startScrollLeft = track.scrollLeft;
+        track.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        draggedDistance = Math.abs(dx);
+        track.scrollLeft = startScrollLeft - dx;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        track.classList.remove("is-dragging");
+        if (draggedDistance > 12 && track.clientWidth) {
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          goToSlide(idx);
+        }
+      });
+
+      // Prevent accidental click after dragging
+      track.addEventListener("click", (e) => {
+        if (draggedDistance > 12) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      // Keyboard navigation when track is focused
+      track.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToSlide(activeIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToSlide(activeIndex - 1);
+        }
+      });
+
+      // Re-align current slide on viewport resize
+      window.addEventListener("resize", () => {
+        track.scrollLeft = activeIndex * track.clientWidth;
+      });
+
+      // -------------------------------------------------------------------
+      // 2. MOBILE NAVIGATION & ACTIVE SECTION HIGHLIGHT
+      // -------------------------------------------------------------------
+      const menuToggle = document.getElementById("mobile-menu-toggle");
+      const mobileNav = document.getElementById("mobile-nav");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = "#" + entry.target.id;
+                navLinks.forEach((link) => {
+                  link.setAttribute("aria-current", String(link.getAttribute("href") === id));
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // -------------------------------------------------------------------
+      // 3. CAPABILITY DELIVERABLE EXPANDERS
+      // -------------------------------------------------------------------
+      document.querySelectorAll("[data-pillar-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-pillar-toggle");
+          const panel = document.getElementById(targetId);
+          if (!panel) return;
+          const open = panel.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "− Hide deliverables" : "+ Expand deliverables";
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 4. SPECIALTY FILTER TABS
+      // -------------------------------------------------------------------
+      const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+      const specialtyCards = Array.from(document.querySelectorAll("#specialties-grid .specialty-card"));
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const filter = tab.getAttribute("data-filter");
+          filterTabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+          specialtyCards.forEach((card) => {
+            const domain = card.getAttribute("data-domain");
+            card.hidden = filter !== "all" && domain !== filter;
+          });
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 5. CASE BRIEF & MIGRATION DRAWER
+      // -------------------------------------------------------------------
+      const drawer = document.getElementById("case-drawer");
+      const drawerEyebrow = document.getElementById("drawer-eyebrow");
+      const drawerTitle = document.getElementById("drawer-title");
+      const drawerMeta = document.getElementById("drawer-meta");
+      const drawerSummary = document.getElementById("drawer-summary");
+      const drawerExtra = document.getElementById("drawer-extra");
+      const drawerClose = document.getElementById("drawer-close");
+      const drawerDone = document.getElementById("drawer-done-btn");
+      const drawerContactCta = document.getElementById("drawer-contact-cta");
+
+      function openDrawer(key) {
+        const brief = CASE_BRIEFS[key] || CASE_BRIEFS.migration;
+        drawerEyebrow.textContent = brief.eyebrow;
+        drawerTitle.textContent = brief.title;
+        drawerMeta.innerHTML = `
+          <div>
+            <div class="drawer-meta-label">Discipline</div>
+            <div class="drawer-meta-val">${brief.sector}</div>
+          </div>
+          <div>
+            <div class="drawer-meta-label">Typical Output</div>
+            <div class="drawer-meta-val">${brief.deliverable}</div>
+          </div>
+        `;
+        drawerSummary.textContent = brief.summary;
+        drawerExtra.textContent = brief.extra;
+        drawer.classList.add("is-open");
+        drawerClose.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("is-open");
+      }
+
+      document.querySelectorAll("[data-open-brief]").forEach((btn) => {
+        btn.addEventListener("click", () => openDrawer(btn.getAttribute("data-open-brief")));
+      });
+
+      document.getElementById("open-migration-drawer").addEventListener("click", () => openDrawer("migration"));
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerDone.addEventListener("click", closeDrawer);
+      drawerContactCta.addEventListener("click", closeDrawer);
+
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          closeDrawer();
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 6. COPY EMAIL & STATIC INQUIRY FORM FEEDBACK
+      // -------------------------------------------------------------------
+      const copyBtn = document.getElementById("copy-email-btn");
+      const emailEl = document.getElementById("contact-email-text");
+      const inquiryForm = document.getElementById("inquiry-form");
+      const inquiryStatus = document.getElementById("inquiry-status");
+
+      copyBtn.addEventListener("click", () => {
+        const text = emailEl.textContent.trim();
+        let copied = false;
+
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(temp);
+        } catch (_err) {
+          copied = false;
+        }
+
+        copyBtn.textContent = copied ? "Copied" : text;
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy email";
+        }, 2000);
+      });
+
+      inquiryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(inquiryForm);
+        const name = String(data.get("name") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        const track = String(data.get("track") || "");
+        const brief = String(data.get("brief") || "").trim();
+
+        inquiryStatus.hidden = false;
+        if (!name || !email || !brief) {
+          inquiryStatus.textContent = "Please fill in your name, email, and project summary.";
+          return;
+        }
+
+        inquiryStatus.textContent =
+          `Draft prepared for ${name} (${track}). Because GitHub Pages is static, wire this form to Formspree/Web3Forms or email ${emailEl.textContent.trim()} directly.`;
+      });
+    })();
+  </script>
+</body>
+</html>
